@@ -123,3 +123,24 @@ This outputs `output/windmill_tower_asset.zip` and `output/windmill_tower_previe
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+## GLB Studio (web arayüzü)
+
+Skili tarayıcıdan kullanmak için hazır bir web studio: görsel yükle → 3D `.glb` üret → tarayıcıda döndür/incele → indir.
+
+```bash
+pip install -r requirements.txt
+python studio/server.py            # http://127.0.0.1:8765
+python studio/server.py --port 9000 --host 0.0.0.0
+```
+
+Ek bağımlılık yok (sunucu yalnızca Python standart kütüphanesi + numpy + Pillow; three.js `studio/static/vendor/` içinde, internet gerekmez).
+
+| Yöntem | Girdi | Sonuç |
+|---|---|---|
+| Siluet → Şişirilmiş | görsel | Arka planı ayıklayıp ön/arka kaplamalı yumuşak hacim |
+| Kabartma | görsel | Parlaklık → derinlik (litofan/relief levha) |
+| Döndürme | görsel | Siluet profilini Y ekseninde döndürür (vazo, kule, şişe) |
+| Şablonlar | açıklama (+ opsiyonel görsel paleti) | Yel değirmeni, ahşap kulübe, deniz feneri, çam ormanı; modüler düğümler, pivotlu parçalar |
+
+Özellikler: parametre kaydırıcıları, canlı 3D görüntüleyici (orbit, tel kafes, ızgara, otomatik döndürme, arka plan, ekran görüntüsü), düğüm hiyerarşisini aç/kapa, `.glb` + `.zip` (README ile) + 4 açılı önizleme PNG indirme, oturum geçmişi, yerel `.glb` açma. Çıktılar `output/studio/` altına yazılır.
